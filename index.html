@@ -320,5 +320,13 @@ table.specs tr:nth-child(odd) td { background: #ecdcae; }
   </div>
 
 </div>
+<script type="text/javascript">
+// scale the 800px layout to fill the browser window (keeps the 2006 look, just bigger)
+(function(){
+  var f=document.getElementById('frame');
+  function fit(){ var z=Math.max(1, Math.min(2.5, (window.innerWidth*0.82)/806)); f.style.zoom=z; }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script>
 </body>
 </html>
