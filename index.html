@@ -1,0 +1,324 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>.:: Tempus Wendigo :: Official Site ::.</title>
+<style type="text/css">
+/* ~~~ Tempus Wendigo ~~~ layout v0.1 ~~~ best viewed in 1024x768 ~~~ */
+body {
+  margin: 0; padding: 18px 0;
+  background: #1b140c;
+  background-image:
+    radial-gradient(ellipse at center, rgba(70,48,22,.55) 0%, rgba(0,0,0,0) 70%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0 2px, rgba(0,0,0,.04) 2px 4px);
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 11px; color: #2e2112;
+}
+a { color: #6b2a0e; font-weight: bold; text-decoration: none; }
+a:hover { color: #a0400f; text-decoration: underline; }
+
+#frame {
+  width: 800px; margin: 0 auto;
+  border: 3px solid #0d0904;
+  outline: 1px solid #8a6a32;
+  background: #e6d3a3;
+  box-shadow: 0 0 25px #000;
+}
+
+/* --- header --- */
+#header {
+  height: 150px; position: relative; overflow: hidden;
+  background: #2a1d0f url(banner.webp) center 40% / cover no-repeat;
+  border-bottom: 4px double #8a6a32;
+}
+#header .shade { position:absolute; inset:0; background: linear-gradient(to bottom, rgba(0,0,0,.15), rgba(15,9,3,.85)); }
+#header h1 {
+  position: absolute; left: 22px; bottom: 26px; margin: 0;
+  font-family: "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  font-size: 40px; font-weight: normal; letter-spacing: 6px; font-variant: small-caps;
+  color: #ead9a8; text-shadow: 2px 2px 0 #000, 0 0 12px #c08a2a;
+}
+#header .sub {
+  position: absolute; left: 26px; bottom: 10px;
+  font: italic 12px Georgia, serif; color: #c9b27a; letter-spacing: 1px;
+}
+#header .ver {
+  position: absolute; right: 10px; top: 8px;
+  font: 9px Verdana; color: #c9b27a; background: rgba(0,0,0,.55);
+  border: 1px solid #8a6a32; padding: 2px 6px;
+}
+
+/* --- top nav bar --- */
+#topnav {
+  background: linear-gradient(#5a4020, #2c1e0e);
+  border-top: 1px solid #a07c3c; border-bottom: 1px solid #0d0904;
+  padding: 4px 8px; text-align: center;
+  font: bold 11px Verdana; letter-spacing: 1px;
+}
+#topnav a { color: #ead9a8; padding: 0 9px; }
+#topnav a:hover { color: #fff3c4; }
+#topnav span { color: #8a6a32; }
+
+/* --- marquee strip --- */
+#ticker {
+  background: #120c05; color: #d9b45a; border-bottom: 1px solid #8a6a32;
+  font: 10px Verdana; padding: 2px 0;
+}
+
+/* --- 3 column table layout, the 2006 way --- */
+table.layout { width: 100%; border-collapse: collapse; }
+table.layout td { vertical-align: top; }
+td.side {
+  width: 165px; padding: 10px 8px;
+  background: #cdb47c;
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 1px, transparent 1px 3px);
+}
+td.side.left  { border-right: 1px solid #8a6a32; }
+td.side.right { border-left: 1px solid #8a6a32; }
+td.main {
+  padding: 12px 16px;
+  background: #efe0b6;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255,250,225,.6), transparent 60%),
+    radial-gradient(ellipse at 90% 95%, rgba(150,110,50,.18), transparent 55%);
+}
+
+/* boxes */
+.box { border: 1px solid #5a4020; margin-bottom: 12px; background: #f1e4c0; }
+.box .t {
+  background: linear-gradient(#6e4f24, #3c2a12);
+  color: #f2e2b0; font: bold 10px Verdana; letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 6px; border-bottom: 1px solid #1e1408;
+}
+.box .t:before { content: "\2726  "; color: #d9b45a; }
+.box .c { padding: 6px; line-height: 1.5; }
+.box ul { margin: 0; padding: 0; list-style: none; }
+.box li { padding: 2px 0 2px 12px; border-bottom: 1px dotted #b39660;
+          background: radial-gradient(circle at 4px 8px, #7a3a12 2px, transparent 2.5px); }
+.box li:last-child { border-bottom: 0; }
+
+/* headings in main */
+h2 {
+  font-family: "Book Antiqua", Palatino, Georgia, serif; font-weight: normal; font-variant: small-caps;
+  font-size: 20px; letter-spacing: 2px; color: #4a1e08; margin: 4px 0 6px;
+  border-bottom: 2px solid #8a6a32; padding-bottom: 2px;
+}
+h2 small { font-size: 10px; font-family: Verdana; color: #7a6040; letter-spacing: 0; font-variant: normal; }
+p { margin: 0 0 9px; line-height: 1.55; }
+p.drop:first-letter {
+  float: left; font: 40px/34px "Book Antiqua", Georgia, serif; color: #6b2a0e;
+  padding: 3px 5px 0 0; text-shadow: 1px 1px 0 #c9a55a;
+}
+.divider { text-align: center; color: #8a6a32; margin: 8px 0 10px; letter-spacing: 6px; }
+
+/* news posts */
+.post { border: 1px solid #b39660; background: #f6ebcc; margin-bottom: 10px; }
+.post .ph { background: #dcc690; padding: 3px 6px; border-bottom: 1px solid #b39660; font-weight: bold; color: #4a1e08; }
+.post .ph span { float: right; font-weight: normal; color: #7a6040; font-size: 10px; }
+.post .pb { padding: 6px 8px; line-height: 1.5; }
+.post .pf { padding: 2px 8px 4px; font-size: 9px; color: #7a6040; text-align: right; }
+
+/* big download button - beveled, of course */
+.dlbtn {
+  display: block; text-align: center; margin: 4px 0 10px; padding: 8px 0;
+  font: bold 13px Georgia, serif; letter-spacing: 2px; color: #fff3c4 !important;
+  background: linear-gradient(#8a2c10, #4a1206);
+  border: 2px outset #b0502a; text-shadow: 1px 1px 0 #000;
+}
+.dlbtn:hover { background: linear-gradient(#a8381a, #5a1808); text-decoration: none !important; }
+.dlbtn:active { border-style: inset; }
+.dlbtn small { display:block; font: 9px Verdana; letter-spacing: 0; color: #e6c88a; }
+
+/* specs table */
+table.specs { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+table.specs th { background: #5a4020; color: #f2e2b0; font: bold 10px Verdana; text-align: left; padding: 3px 6px; }
+table.specs td { border: 1px solid #b39660; padding: 3px 6px; background: #f6ebcc; }
+table.specs tr:nth-child(odd) td { background: #ecdcae; }
+
+/* 88x31 badges */
+.badges { text-align: center; }
+.badge {
+  display: inline-block; width: 86px; height: 29px; margin: 2px;
+  border: 1px solid #000; font: bold 8px/10px Verdana; text-align: center;
+  overflow: hidden; vertical-align: middle; padding-top: 4px; box-sizing: border-box;
+}
+.b1 { background: linear-gradient(#3a5a8a, #102040); color: #fff; }
+.b2 { background: #000; color: #9f9; font-family: "Courier New", monospace; }
+.b3 { background: linear-gradient(#e8c050, #8a5a10); color: #2a1404; }
+.b4 { background: linear-gradient(#ffffff, #b8b8b8); color: #333; }
+
+/* hit counter */
+.counter { text-align: center; margin-top: 4px; }
+.counter span {
+  display: inline-block; background: #000; color: #3f3; font: bold 13px "Courier New", monospace;
+  padding: 1px 3px; margin: 0 1px; border: 1px inset #555;
+}
+
+/* poll */
+.poll label { display: block; padding: 1px 0; }
+.poll input[type=submit] { margin-top: 4px; font: 10px Verdana; background: #dcc690; border: 2px outset #b39660; }
+
+/* footer */
+#footer {
+  background: #2c1e0e; color: #b39660; border-top: 4px double #8a6a32;
+  text-align: center; font-size: 9px; padding: 8px; line-height: 1.6;
+}
+#footer a { color: #e6c88a; }
+
+.blink { animation: blink 1s steps(1) infinite; color: #a0400f; font-weight: bold; }
+@keyframes blink { 50% { visibility: hidden; } }
+.new { background: #a0400f; color: #fff; font: bold 8px Verdana; padding: 0 3px; margin-left: 3px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<div id="frame">
+
+  <!-- ========== HEADER ========== -->
+  <div id="header">
+    <div class="shade"></div>
+    <h1>Tempus Wendigo</h1>
+    <div class="sub">~ a Skyrim VR modlist, forked from Tempus Malectidum ~</div>
+    <div class="ver">ALPHA BUILD</div>
+  </div>
+
+  <div id="topnav">
+    <a href="#">Home</a><span>|</span>
+    <a href="#about">About</a><span>|</span>
+    <a href="#download">Download</a><span>|</span>
+    <a href="#install">Install Guide</a><span>|</span>
+    <a href="#">Screenshots</a><span>|</span>
+    <a href="#">F.A.Q.</a><span>|</span>
+    <a href="#">Forums</a>
+  </div>
+
+  <div id="ticker">
+    <marquee scrollamount="3">&#9733; Alpha build now available. &#9733; List is roughly 470gb. &#9733; Website under construction. &#9733; No place to report bugs yet. &#9733;</marquee>
+  </div>
+
+  <!-- ========== 3 COLUMN TABLE ========== -->
+  <table class="layout"><tr>
+
+    <!-- LEFT SIDEBAR -->
+    <td class="side left">
+      <div class="box">
+        <div class="t">Navigation</div>
+        <div class="c"><ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About the List</a></li>
+          <li><a href="#download">Download</a> <span class="new">NEW</span></li>
+          <li><a href="#install">Install Guide</a></li>
+          <li><a href="#specs">Requirements</a></li>
+          <li><a href="mods.html">Mod Index</a></li>
+          <li><a href="#">Known Issues</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Credits</a></li>
+        </ul></div>
+      </div>
+
+      <div class="box">
+        <div class="t">Community</div>
+        <div class="c"><ul>
+          <li><a href="#">Discord</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Bug Reports</a></li>
+          <li><a href="#">Guestbook</a></li>
+        </ul></div>
+      </div>
+
+      <div class="box">
+        <div class="t">Poll</div>
+        <div class="c poll">
+          <b>Future polls, maybe.</b>
+          <label><input type="radio" name="p" /> </label>
+          <label><input type="radio" name="p" /> </label>
+          <label><input type="radio" name="p" /> </label>
+          <label><input type="radio" name="p" /> </label>
+          <input type="submit" value="Vote!" />
+        </div>
+      </div>
+    </td>
+
+    <!-- MAIN CONTENT -->
+    <td class="main">
+      <h2 id="about">Welcome. <small>&mdash; read this before continuing.</small></h2>
+      <p class="drop">Nothing here yet, still trying to figure out what to put here..</p>
+      <p>Still nothing here, either.</p>
+
+      <div class="divider">&#10022; &#10022; &#10022;</div>
+
+      <h2>Latest News</h2>
+      <div class="post">
+        <div class="ph">Alpha Build Released <span>Posted by Admin &middot; 12.16.2026</span></div>
+        <div class="pb">First Alpha is out. Size reduction of the .wabbajack file is scheduled.</div>
+        <div class="pf">[ 0 comments ] &middot; [ permalink ]</div>
+      </div>
+      <div class="post">
+        <div class="ph">Site Launched <span>Posted by Admin &middot; 12.16.2026</span></div>
+        <div class="pb">Placeholder. The official site is now online. </div>
+        <div class="pf">[ 0 comments ] &middot; [ permalink ]</div>
+      </div>
+
+      <div class="divider">&#10022; &#10022; &#10022;</div>
+
+      <h2 id="install">How to Install</h2>
+      <p>1. Install <b>Skyrim VR</b> and run it once.<br />
+         2. Download <b>Wabbajack</b>.<br />
+         3. Open the <b>.wabbajack</b> file and choose an install folder.<br />
+         4. Follow the instructions given by wabbajack.<br />
+         5. Launch through Mod Organizer 2.</p>
+    </td>
+
+    <!-- RIGHT SIDEBAR -->
+    <td class="side right">
+      <div class="box" id="download">
+        <div class="t">Download</div>
+        <div class="c">
+          <a class="dlbtn" href="https://drive.google.com/file/d/1rnDYI-8FUxrz2z1VLpEpRBDdhOf8ahzE/view?usp=sharing" target="_blank">DOWNLOAD<small>Alpha Build &middot; ~9 GB</small></a>
+          <span class="blink">&raquo; NEW!</span> Alpha build is up.
+        </div>
+      </div>
+
+      <div class="box" id="specs">
+        <div class="t">Requirements</div>
+        <div class="c">
+          <table class="specs">
+            <tr><th colspan="2">Minimum </th></tr>
+            <tr><td>Game</td><td>Skyrim VR</td></tr>
+            <tr><td>GPU</td><td>4060ti 8gb</td></tr>
+            <tr><td>RAM</td><td>16gb DDR4</td></tr>
+            <tr><td>CPU</td><td>i5 10600k</td></tr>
+            <tr><td>Headset</td><td>Any OpenXR</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="t">Visitors</div>
+        <div class="c counter">
+          You are visitor #<br />
+          <span>0</span><span>0</span><span>0</span><span>0</span><span>3</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="t">Link Us</div>
+        <div class="c badges">
+          <span class="badge b1">MADE WITH<br />NOTEPAD++</span>
+          <span class="badge b2">VALID<br />HTML 5.2</span>
+          <span class="badge b3">TEMPUS<br />WENDIGO</span>
+          <span class="badge b4">GET<br />WABBAJACK</span>
+        </div>
+      </div>
+    </td>
+
+  </tr></table>
+
+  <div id="footer">
+    Tempus Wendigo &copy; 2006&ndash;2026 &middot; Not affiliated with Bethesda Softworks.<br />
+    All mods belong to their respective authors. &middot; <a href="#">Credits</a> &middot; <a href="#">Contact</a><br />
+  </div>
+
+</div>
+</body>
+</html>
