@@ -396,7 +396,7 @@ var FIREBASE_CONFIG = {
     var gone=left<=0;
     el.className='gbbox'+(el._mine?' mine':'')+(gone?' gone':'');
     el.style.opacity=gone?'':Math.max(0.08, Math.min(1,left)).toFixed(3);
-    el.title=gone?'Faded away':'Fades away in '+Math.ceil(left*7)+' day(s)';
+    el.title=gone?'Faded away':'Fades away in '+Math.ceil(Math.min(1,left)*7)+' day(s)';
   }
   function fadeAll(){ for(var k in boxes) fade(boxes[k]); }
   setInterval(fadeAll, 60000);
