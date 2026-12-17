@@ -360,7 +360,15 @@ ol.modlist li { padding:1px 0 1px 10px; break-inside:avoid; border-bottom:1px do
 <script type="text/javascript">
 // ===== guestbook =====
 // Paste your Firebase web config here (Project settings > Your apps > Web app). It is public by design.
-var FIREBASE_CONFIG = null;
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyA2fJkud-1aks0DoVzMZ5sT8YvDQxjviLE",
+  authDomain: "wendigos.firebaseapp.com",
+  databaseURL: "https://wendigos-default-rtdb.firebaseio.com",
+  projectId: "wendigos",
+  storageBucket: "wendigos.firebasestorage.app",
+  messagingSenderId: "491225585155",
+  appId: "1:491225585155:web:0227e1160553b6bb642036"
+};
 
 (function(){
   var board=document.getElementById('board'), msg=document.getElementById('boardmsg');
