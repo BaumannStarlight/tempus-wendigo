@@ -185,6 +185,9 @@ table.specs tr:nth-child(odd) td { background: #ecdcae; }
   padding:3px 7px; box-shadow:2px 2px 0 rgba(60,40,15,.35); }
 .gbbox.mine { border:2px dashed #a0400f; cursor:move; background:#fff0c8; z-index:2; }
 .gbnote { font-size:9px; color:#7a6040; margin-top:4px; }
+.gbfade { background:#f6ebcc; border:1px dashed #a0400f; padding:4px 6px; }
+.gbbox.gone { display:none; }
+.gbbox.mine.gone { display:block; opacity:.15 !important; }
 /* mod index */
 table.layout { table-layout: fixed; }
 ol.modlist li { overflow-wrap: anywhere; }
@@ -269,6 +272,8 @@ ol.modlist li { padding:1px 0 1px 10px; break-inside:avoid; border-bottom:1px do
       <h2>Guestbook <small>&mdash; leave your mark, traveller</small></h2>
       <p>Sign your name (10 letters max), then drag your box anywhere on the parchment.
       It stays where you leave it for everyone who visits after you. One box per visitor.</p>
+      <p class="gbfade"><b>Names fade over time.</b> Every name slowly fades away over the course of a week.
+      To keep yours bright, come back and sign again or move your box.</p>
       <div class="gbform">
         Name: <input type="text" id="gbname" maxlength="10" size="12" />
         <input type="button" id="gbsign" value="Sign!" />
@@ -379,15 +384,28 @@ var FIREBASE_CONFIG = {
   }
   firebase.initializeApp(FIREBASE_CONFIG);
   var db=firebase.database().ref('guestbook'), me=null, boxes={};
+  var TS=firebase.database.ServerValue.TIMESTAMP, WEEK=7*24*3600*1000, offset=0;
+  firebase.database().ref('.info/serverTimeOffset').on('value',function(s){ offset=s.val()||0; fadeAll(); });
 
   function clamp(v){ return Math.max(0.03, Math.min(0.97, v)); }
   function place(el,x,y){ el.style.left=(x*100)+'%'; el.style.top=(y*100)+'%'; }
 
+  // names fade from full to invisible over 7 days since last sign/move
+  function fade(el){
+    var age=(Date.now()+offset)-(el._t||0), left=1-age/WEEK;
+    var gone=left<=0;
+    el.className='gbbox'+(el._mine?' mine':'')+(gone?' gone':'');
+    el.style.opacity=gone?'':Math.max(0.08, Math.min(1,left)).toFixed(3);
+    el.title=gone?'Faded away':'Fades away in '+Math.ceil(left*7)+' day(s)';
+  }
+  function fadeAll(){ for(var k in boxes) fade(boxes[k]); }
+  setInterval(fadeAll, 60000);
+
   function render(id,e){
     var el=boxes[id];
-    if(!el){ el=document.createElement('div'); el.className='gbbox'; board.appendChild(el); boxes[id]=el;
-      if(id===me) makeDraggable(el); }
-    el.textContent=e.n; if(id===me) el.className='gbbox mine';
+    if(!el){ el=document.createElement('div'); board.appendChild(el); boxes[id]=el;
+      if(id===me){ el._mine=true; makeDraggable(el); } }
+    el.textContent=e.n; el._t=e.t||0; fade(el);
     if(!el._dragging) place(el,e.x,e.y);
   }
 
@@ -399,7 +417,7 @@ var FIREBASE_CONFIG = {
       function move(ev){ var p=pos(ev); place(el,p.x,p.y); }
       function up(ev){ var p=pos(ev); el._dragging=false;
         el.removeEventListener('pointermove',move); el.removeEventListener('pointerup',up);
-        db.child(me).update({x:p.x,y:p.y}); }
+        db.child(me).update({x:p.x,y:p.y,t:TS}); }
       el.addEventListener('pointermove',move); el.addEventListener('pointerup',up);
     });
   }
@@ -407,7 +425,7 @@ var FIREBASE_CONFIG = {
   firebase.auth().signInAnonymously().catch(function(e){ st.textContent='Could not connect.'; });
   firebase.auth().onAuthStateChanged(function(u){
     if(!u) return; me=u.uid;
-    if(boxes[me]){ boxes[me].className='gbbox mine'; makeDraggable(boxes[me]); }
+    if(boxes[me]){ boxes[me]._mine=true; fade(boxes[me]); makeDraggable(boxes[me]); }
     db.child(me).once('value',function(s){ if(s.exists()){ nameIn.value=s.val().n; btn.value='Rename'; } });
   });
 
@@ -421,7 +439,7 @@ var FIREBASE_CONFIG = {
     if(!me){ st.textContent='Still connecting...'; return; }
     if(!n){ st.textContent='Enter a name first.'; return; }
     var cur=boxes[me];
-    var data = cur ? {n:n} : {n:n, x:clamp(0.1+Math.random()*0.8), y:clamp(0.1+Math.random()*0.8)};
+    var data = cur ? {n:n, t:TS} : {n:n, t:TS, x:clamp(0.1+Math.random()*0.8), y:clamp(0.1+Math.random()*0.8)};
     db.child(me).update(data).then(function(){ st.textContent='Signed! Now drag your box.'; btn.value='Rename'; })
       .catch(function(){ st.textContent='The quill broke. Try again.'; });
   };
