@@ -297,7 +297,7 @@ table.specs tr:nth-child(odd) td { background: #ecdcae; }
         <div class="t">Visitors</div>
         <div class="c counter">
           You are visitor #<br />
-          <span>0</span><span>0</span><span>0</span><span>0</span><span>3</span>
+          <span id="hits"><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></span>
         </div>
       </div>
 
@@ -315,7 +315,7 @@ table.specs tr:nth-child(odd) td { background: #ecdcae; }
   </tr></table>
 
   <div id="footer">
-    Tempus Wendigo &copy; 2006&ndash;2026 &middot; Not affiliated with Bethesda Softworks.<br />
+    Tempus Wendigo &copy; 2025&ndash;2026 &middot; Not affiliated with Bethesda Softworks.<br />
     All mods belong to their respective authors. &middot; <a href="#">Credits</a> &middot; <a href="#">Contact</a><br />
   </div>
 
@@ -326,6 +326,23 @@ table.specs tr:nth-child(odd) td { background: #ecdcae; }
   var f=document.getElementById('frame');
   function fit(){ var z=Math.max(1, Math.min(2.5, (window.innerWidth*0.82)/806)); f.style.zoom=z; }
   fit(); window.addEventListener('resize', fit);
+})();
+</script>
+<script type="text/javascript">
+// visitor counter (free Abacus counter API) - counts each browser once per session
+(function(){
+  var el=document.getElementById('hits'); if(!el) return;
+  var api='https://abacus.jasoncameron.dev/', key='tempus-wendigo/visits';
+  var counted=false; try{ counted=sessionStorage.getItem('tw_counted')==='1'; }catch(e){}
+  var x=new XMLHttpRequest();
+  x.open('GET', api+(counted?'get/':'hit/')+key);
+  x.onload=function(){ try{
+    var n=JSON.parse(x.responseText).value; if(typeof n!=='number'||n<0) return;
+    if(!counted){ try{ sessionStorage.setItem('tw_counted','1'); }catch(e){} }
+    var s=String(n); while(s.length<5) s='0'+s;
+    el.innerHTML='<span>'+s.split('').join('</span><span>')+'</span>';
+  }catch(e){} };
+  x.send();
 })();
 </script>
 </body>
